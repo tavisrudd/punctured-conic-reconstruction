@@ -1,0 +1,569 @@
+\pdftrailerid{}
+\pdfinfoomitdate=1
+\pdfsuppressptexinfo=15
+\documentclass[11pt]{article}
+\usepackage[a4paper,hmargin=23mm,vmargin=25mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools,tikz}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Reconstructing a Conic from Two Punctured Cubes},
+ pdfauthor={Tavis Rudd},pdfsubject={Labelled arcs in projective planes over fields}}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\DeclareMathOperator{\PG}{PG}
+\DeclareMathOperator{\Tr}{Tr}
+\newcommand{\F}{\mathbb F_q}
+\newcommand{\bin}{\mathbb F_2}
+\newcommand{\spp}[1]{\langle #1\rangle}
+\title{Reconstructing a Conic from Two Punctured Cubes}
+\author{Tavis Rudd}
+\date{December 2026}
+\begin{document}
+\maketitle
+\vspace{-1em}
+\begin{abstract}
+We prove that $2d+1$ prescribed concurrences of chords determine a labelled
+arc of $q-1$ points in the projective plane over any field $K$, where
+$q=2^d\ge8$. The projective classes correspond to the embeddings of
+$\F$ into $K$, each giving a conic with two points omitted.
+Two punctured binary cubes give additive coordinates whose compatibility
+under inversion forces the conic.
+After arbitrary erasures leaving at least $7q/8$ labels, a linear number
+of chord tests still suffices if chosen after the erasures.
+\end{abstract}
+
+\section{Seven points and a missing corner}
+
+Label seven points, no three collinear, by the nonzero binary triples.
+Flipping the first bit pairs off six points. Ask that the three joining
+lines pass through a common point. Repeat for the other two bits.
+How much of the geometry can these three points of concurrence determine?
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[font=\small]
+\begin{scope}[x=1.65cm,y=1.28cm]
+\coordinate (a) at (1,0);
+\coordinate (b) at (0,1);
+\coordinate (c) at (.58,.55);
+\coordinate (ab) at (1,1);
+\coordinate (ac) at (1.58,.55);
+\coordinate (bc) at (.58,1.55);
+\coordinate (abc) at (1.58,1.55);
+\draw[gray] (b)--(bc)--(abc)--(ac)--(a)--(ab)--(abc) (bc)--(c);
+\draw[very thick] (b)--(ab) (c)--(ac) (bc)--(abc);
+\foreach \p/\lab/\pos in {a/100/below,b/010/left,c/001/below,ab/110/above left,ac/101/right,bc/011/above,abc/111/above}
+  \fill (\p) circle (1.6pt) node[\pos] {$\lab$};
+\draw[dashed,gray] (a)--(0,0)--(b) (0,0)--(c);
+\filldraw[fill=white] (0,0) circle (2pt) node[below] {$000$};
+\end{scope}
+\draw[->] (3.55,1)--(4.45,1);
+\begin{scope}[shift={(5.2,1)},x=1cm,y=1cm]
+\foreach \m/\a/\b/\r/\s in {.34/010/110/1.35/3.4,0/001/101/1.05/3.8,-.34/011/111/1.6/3.1}{
+\draw[thick] (0,0)--(\s,\m*\s);
+\fill (\r,\m*\r) circle (1.6pt) node[right=1pt,fill=white,inner sep=1pt] {$\a$};
+\fill (\s,\m*\s) circle (1.6pt) node[right] {$\b$};}
+\fill (0,0) circle (1.8pt) node[left] {$C_1$};
+\end{scope}
+\end{tikzpicture}
+\caption{One block, schematically. The three heavy edges give three
+chords through $C_1$. The missing corner leaves $100$ unpaired.
+The cube records labels only.}
+\label{fig:block}
+\end{figure}
+
+Read the triples in a binary basis of $\mathbb F_8$. Now replace each
+label by its multiplicative inverse and ask for the same three
+concurrences again. With one more block in the first cube, these tests
+force even the field of definition of the points.
+
+Let $q=2^d$ with $d\ge3$. An \emph{arc} here consists of distinct points
+$P_t$ in $\PG(2,K)$, no three collinear, indexed by $t\in\F^\times$.
+The field $K$ is arbitrary. In either \emph{chart} $x=t$ or $x=t^{-1}$,
+a direction $a\in\F^\times$ pairs $x$ with $x+a$ whenever both occur.
+A \emph{block} in that direction asks that the chords of a specified
+subset of these unordered pairs concur. Its centre is unspecified.
+We allow extra incidences. A full block uses every available pair.
+
+\begin{theorem}\label{thm:cubes}
+Choose an ordered binary basis in each chart, independently.
+Use the $d$ basis directions in each, and the sum of the first two
+basis directions in the first chart. The arcs satisfying these $2d+1$
+full blocks are, up to projectivity over $K$, precisely
+\begin{equation}\label{eq:model}
+ P_t=[1:\sigma(t):\sigma(t)^2],\qquad \sigma:\F\hookrightarrow K
+ \quad\text{a field embedding}.
+\end{equation}
+With labels fixed and no field automorphisms allowed in the equivalence,
+there are $d$ classes if $K$ contains a copy of $\F$, and none otherwise.
+The same conclusions hold using just $4q-5-2d$ pair occurrences
+selected as in Section~\ref{sec:cube}.
+\end{theorem}
+
+A pair used in two blocks counts twice. For $q=8$ the seven blocks
+use $21$ occurrences. In the resulting plane over $\F$ the arc lacks
+both ends of the parametrization, $0$ and $\infty$, as well as the
+nucleus of the conic. We will recover all three.
+
+\paragraph{Why two charts?}
+In each cube, two edges into a vertex determine its position once the
+nearer vertices are known. This gives vector representatives affine
+in the bits. A diagonal test forces characteristic two, so each chart
+gives an additive map plus a constant. The constants represent the
+missing origins. We cannot yet assume they represent different points.
+Comparing Frobenius powers in the two charts rules out a common origin
+and leaves precisely two successive powers, giving~\eqref{eq:model}.
+The same comparison works with missing labels once we recover its
+equations from a gap in the exponents (Section~\ref{sec:erase}).
+
+\paragraph{Related questions.}
+Korchm\'aros, Pace and Sonnino~\cite{KPS} start with an oval in a finite
+plane and represent one-factorisations of a complete graph.
+Giulietti and Montanucci~\cite[Definition~5.2, Theorem~5.3]{GM}
+embed a one-factorisation by placing the vertices on an arc and each
+factor at the centre of its chords. They treat the case of noncollinear
+centres on six, eight or ten vertices in even order.
+Here even the matchings may be incomplete.
+
+Two distinct tangents that are symmetry axes of an oval force a conic
+in a finite Pappian plane of even order
+\cite[Lemma~4.5 and Theorem~4.15]{BDP}. Symmetry there supplies ambient
+elations preserving the oval. Here we have neither an oval of the
+ambient plane nor a prescribed group action.
+Recognition of an abstract conic from its involutions
+\cite[Theorem~1.1]{BHP} also leaves the placement of the points to be
+determined. In order eight, Nagy~\cite[Theorem~1(i)--(ii) and \S2]{Nagy}
+forces a subplane of order eight from an embedding of the Ree unital
+$\mathcal R(3)$, with uniqueness up to design automorphisms and
+projectivities. Its dual description uses the external points and
+external lines of the regular hyperoval. Our tests prescribe only
+chord concurrences and keep the labels fixed.
+
+\section{Lifting a punctured cube}\label{sec:cube}
+
+Identify a chart label $x$ with its support in the chosen basis.
+Root the cube at full support. Index a vertex by the set $S$ of bits
+removed from the root, so only the set of all bits is absent.
+At each nonroot vertex keep the edges to the parents obtained by undoing
+the least and greatest removals, once if they coincide. This costs
+\[
+ d+2(q-2-d)
+\]
+pairs per chart. Each direction occurs at least $d$ times, counting
+depths one and two. Its centre $C_i$ lies off the arc since two disjoint
+chords meet there. The root edges have distinct centres, since different
+lines through the root meet only there.
+
+\begin{lemma}\label{lem:lift}
+For any vector $R$ representing the root, there are unique vectors
+$D_i$ along $C_i$ such that every vertex $S$ is represented by
+$R+\sum_{i\in S}D_i$.
+\end{lemma}
+\begin{proof}
+The root neighbour in direction $i$ has a unique representative
+$R+D_i$ with $[D_i]=C_i$, since neither endpoint is the centre.
+For $|S|\ge2$, let $i,j$ be its extreme indices and $T=S\setminus\{i,j\}$.
+Inductively the three vertices at $T,T\cup\{i\},T\cup\{j\}$ have
+representatives $H,H+D_i,H+D_j$, where $H=R+\sum_{k\in T}D_k$.
+They are independent by the arc condition. Thus the two distinct
+parent lines
+\[
+ \mathbb P\spp{H+D_i,D_j},\qquad \mathbb P\spp{H+D_j,D_i}
+\]
+meet at $[H+D_i+D_j]$, as required.
+\end{proof}
+
+In the original bits $\epsilon_i$ of $x$ the representatives are
+$A+\sum_i\epsilon_i J_i$, with $J_i=-D_i$ and $A=R+\sum_iD_i$.
+The vector $A$ has no prescribed point.
+
+\begin{lemma}\label{lem:diagonal}
+Write $a,b,c$ for the first three basis elements in the first chart.
+In direction $a+b$ use
+\[
+ \{c,c+a+b\},\qquad \{c+a,c+b\},\qquad \{a,b\}.
+\]
+Their concurrence forces $\operatorname{char} K=2$.
+\end{lemma}
+\begin{proof}
+Otherwise put $M=A+(J_1+J_2)/2$. The first two chords are the
+diagonals of a complete square. Their common midpoint vector is
+$M+J_3$. On the square missing the origin, the remaining diagonal
+has midpoint vector $M$. Both vectors are nonzero since each averages
+representatives of distinct points. By concurrence the vector plane
+of the third chord contains both, hence also $J_3$. It then contains
+$A+J_1+J_3$, placing $P_{a+c}$ on $P_aP_b$, a contradiction.
+\end{proof}
+
+This gives $2(d+2(q-2-d))+3=4q-5-2d$ occurrences. In characteristic
+two each chart now has representatives given by a constant plus an
+additive map on $\F$. The constant cannot vanish, since then the
+representatives at $a,b,a+b$ in that chart would be dependent.
+Changing the root vector scales the whole construction by one scalar.
+
+\section{Comparing the two origins}\label{sec:origins}
+
+Work over an algebraic closure $k$ of $K$ and identify $\F$ with its
+copy there. Every additive map $\F\to k$ is a linear combination over
+$k$ of the $d$ powers $t^{2^i}$, $0\le i<d$. Indeed its values on a
+binary basis determine it, and these powers are independent by degree.
+Write the two lifts as
+\[
+ U(t)=A+\sum_i B_i t^{2^i},\qquad
+ V(w)=E+\sum_i F_i w^{2^i}.
+\]
+Each list of coefficients, including its constant, spans $k^3$ since
+the points span the plane. Proportionality on common labels gives
+\begin{equation}\label{eq:wedge}
+ U(t)\wedge V(t^{-1})=0\qquad(t\in\F^\times).
+\end{equation}
+We isolate exactly what these equations imply. This will let us use
+them again without assuming that either lift is nonzero at an erased label.
+
+\begin{lemma}\label{lem:reciprocal}
+Suppose $A,E\ne0$, both coefficient lists span $k^3$, and
+\eqref{eq:wedge} holds. Then $A,E$ are independent. For some $i$
+modulo $d$, the only nonzero nonconstant coefficients are
+$B_i,B_{i+1},F_i,F_{i+1}$. Moreover $A,B_i,B_{i+1}$ form a basis,
+and $F_i,F_{i+1},B_{i+1}$ lie respectively along $B_i,A,E$.
+\end{lemma}
+
+\begin{proof}
+\emph{Reading off the coefficients.}
+Modulo $q-1$ the binary digits of $2^j-2^i$ for $j\ne i$ form one
+cyclic run of ones, starting at position $i$ and ending just before
+$j$. Indeed, multiplication by two rotates the digits of $2^r-1$,
+where $r$ is the representative of $j-i$ between $1$ and $d-1$.
+The run determines the ordered pair. Only runs of length $1$ or $d-1$
+can coincide with an exponent $2^h$ or $-2^h$ from a constant term.
+
+The monomials of degrees $0,\ldots,q-2$ are independent on $\F^\times$.
+Thus the positive and negative powers and the remaining nonzero
+differences in~\eqref{eq:wedge} give, in characteristic two,
+\begin{align}
+ B_i\wedge E &= B_{i+1}\wedge F_i,&
+ A\wedge F_i &= B_i\wedge F_{i+1},\label{eq:adj}\\
+ B_j\wedge F_i &=0 &&(j\notin\{i-1,i,i+1\}).\label{eq:far}
+\end{align}
+For example $2^{i+1}-2^i=2^i$. We need no constant coefficient equation.
+A nonzero bivector $X\wedge Y$ determines the plane $\spp{X,Y}$,
+since these are exactly the vectors wedging to zero with it.
+
+\emph{Separating the origins.}
+If $A,E$ span the same line, project modulo it.
+By~\eqref{eq:adj} and~\eqref{eq:far} every projected $B_j$ wedges
+to zero with every projected $F_i$ for $j\ne i$. The missing diagonal
+cases require a step back in the original space. If $B_i$ projects
+nontrivially, then $B_i\wedge E\ne0$, so the first identity
+in~\eqref{eq:adj} puts $F_i$ in $\spp{B_i,E}$. Hence even the two
+projections at $i$ wedge to zero. A nonzero projected $B_i$ would
+therefore confine all the projected $F_j$ to one line. Yet both lists
+span the two-dimensional quotient.
+
+\emph{Finding the adjacent powers.}
+Put $H=\spp{A,E}$ and choose $B_i$ outside $H$.
+The first identity in~\eqref{eq:adj} puts $F_i\ne0$ in $\spp{B_i,E}$.
+If $F_i$ lay along $E$, the second identity would put $B_i$ in $H$.
+Thus $A\wedge F_i\ne0$, and the same identity puts $F_i$ in
+$\spp{A,B_i}$. The intersection gives $F_i$ along $B_i$.
+By symmetry the same conclusion holds at any index where either
+coefficient lies outside $H$.
+
+Now $B_{i+1}$ lies in $\spp{B_i,E}$ with nonzero $E$ component,
+and $F_{i+1}$ lies in $\spp{B_i,A}$ with nonzero $A$ component.
+They cannot be proportional. Both therefore lie in $H$, along $E$
+and $A$ respectively.
+
+\emph{Excluding the other powers.}
+At the preceding index the equations read
+\[
+ B_{i-1}\wedge E=B_i\wedge F_{i-1},\qquad
+ A\wedge F_{i-1}=B_{i-1}\wedge F_i .
+\]
+Wedging with $B_i$ puts $B_{i-1}$ in $\spp{B_i,E}$ and $F_{i-1}$
+in $\spp{B_i,A}$. If either were outside $H$, proportionality would
+put both along $B_i$, contradicting the first equation. Inside $H$
+they are multiples of $E$ and $A$, so the equations force both to vanish.
+
+For $d=3$ this exhausts the indices. At each remaining index both
+coefficients are multiples of $B_i$ by~\eqref{eq:far}. A nonzero one
+would be outside $H$ and force nonzero successors along $E$ and $A$.
+But the next index is either another remaining index or $i-1$.
+\end{proof}
+
+\subsection*{Recovering a frame over the original field}
+
+Use $A,B_i,B_{i+1}$ as a basis and put $\sigma(t)=t^{2^i}$.
+On $\F$ the next power is $\sigma(t)^2$ even when the index wraps.
+Thus~\eqref{eq:model} holds over $k$, with the chart origins
+$P_0=[A]=[1:0:0]$ and $P_\infty=[E]=[0:0:1]$.
+Both were constructed over $K$. We still have to descend the coordinates.
+
+Adding normalized endpoint vectors in the first chart gives centre
+$[0:1:\sigma(a)]$ for direction $a$. In the reciprocal chart the
+outer coordinates interchange, since multiplication of the representative
+by $\sigma(t)^{-2}$ gives $[\sigma(t^{-1})^2:\sigma(t^{-1}):1]$.
+Thus the second centres are $[\sigma(a):1:0]$. Two centres from each
+family determine two lines defined over $K$, meeting at $N=[0:1:0]$.
+
+The four points $P_0,N,P_\infty,P_1$ form a projective frame.
+Its unique normalization to the coordinate points and $[1:1:1]$ is
+defined over $K$ and agrees over $k$ with the coordinates just found.
+So $\sigma(\F)\subset K$. All parts of the frame were recovered
+from the labelled arc, independently of the root scales. Distinct
+embeddings therefore give distinct labelled classes. Conversely each
+embedding gives an arc by the Vandermonde determinant and realizes
+the blocks by the centre formulas. The $d$ Frobenius powers exhaust
+the embeddings when one exists. This proves Theorem~\ref{thm:cubes}.
+
+\paragraph{What one chart misses.}
+Over $\F$ choose $c\ne0,1$ of absolute trace zero, possible since
+the trace kernel has size $q/2$. The binary linear map
+$L(t)=t+c\Tr_{\F/\bin}(t)$ satisfies $L(L(t))=t$.
+The points $[1:L(t):L(t)^2]$ therefore form an arc and pass
+\emph{every} first-chart test. A labelled projectivity from a model
+\eqref{eq:model} to this arc would preserve the recovered origin
+and the line of first-chart centres. It would be linear in the affine
+coordinates, giving $L(t)=\alpha\sigma(t)+\beta\sigma(t)^2$.
+But the trace sum gives $L$ all $d$ nonzero coefficients
+$1+c,c,\ldots,c$ in the Frobenius basis.
+
+\section{Completion and one deletion}\label{sec:completion}
+
+In $\PG(2,\F)$ take the reference points $[1:t:t^2]$ for all finite
+$t$, together with $P_\infty$ and $N$ as above. These form the regular
+hyperoval. Indeed $N$ lies on no conic chord, and the $q+1$ other
+points seen from any one point of this arc exhaust its pencil.
+For each point off the hyperoval list all pairs whose chords pass
+through it. A deletion drops just the pairs using deleted labels.
+In this section a full block asks for concurrence of all surviving
+chords in one such list.
+A \emph{completion} adds the missing labelled points to form an arc
+realizing every original list by concurrent chords.
+
+\begin{corollary}\label{cor:complete}
+Every arc of Theorem~\ref{thm:cubes} has a unique such completion.
+With only $N$ deleted, $2d+1$ full blocks suffice for the same
+classification and completion. With only a conic point deleted,
+$2d+2$ suffice.
+\end{corollary}
+\begin{proof}
+Use the embedded reference coordinates, suppressing $\sigma$.
+They realize all the lists. In any completion the first centre
+$[0:1:a]$ must lie on $P_aP_0$. Two such joins determine $P_0$,
+and reciprocally two determine $P_\infty$. The first centres must
+also lie on $P_\infty N$ and the second on $P_0N$. These two lines
+determine $N$. This proves uniqueness under the full incidences.
+With only $N$ deleted, the same blocks already include the pairs
+forcing both poles.
+
+Suppose only $P_\infty$ is deleted. Restrict the same blocks to the
+nonzero labels to apply Theorem~\ref{thm:cubes}. The first blocks
+again fix $P_0$. The reciprocal blocks contain $\{P_0,N\}$ and so
+put $N$ on the line $Z=0$ in coordinates $[X:Y:Z]$.
+To obtain a second line, shift the reciprocal origin to any $s\ne0$.
+For fixed $r\ne0$ use the block containing $\{P_s,N\}$ and the pairs
+\[
+ \{P_{s+u},P_{s+v}\},\qquad u,v\ne0,\quad 1/u+1/v=1/r .
+\]
+Its $q/2-1$ conic chords meet at $[1:s+r:s^2]$ since
+$(s+u)(s+v)+(s+r)(u+v)=s^2$. At least two determine this centre.
+Its join to $P_s$ is $Z=s^2X$, locating $N$.
+
+Finally an invertible substitution $(u,v)\mapsto
+(\alpha u+\beta v,\gamma u+\delta v)$ acts on $(u^2,uv,v^2)$ by
+\[
+ \begin{pmatrix}
+ \alpha^2&0&\beta^2\\
+ \alpha\gamma&\alpha\delta+\beta\gamma&\beta\delta\\
+ \gamma^2&0&\delta^2
+ \end{pmatrix}.
+\]
+Its determinant is $(\alpha\delta-\beta\gamma)^3$. It fixes $N$
+projectively, and such substitutions move any conic label to infinity.
+Transporting the lists back proves the assertion for each fixed deletion.
+\end{proof}
+
+\section{Tests chosen after erasure}\label{sec:erase}
+
+We can lose more points if we choose the chords after learning which
+labels survive. The two charts remain the same. We now allow more
+directions and count individual pairs.
+
+\begin{theorem}\label{thm:erasures}
+Let $S\subseteq\F^\times$ have size $M\ge7q/8$. From $S$ alone one
+can select at most
+\[
+ 8(M-1)-6d+12
+\]
+pair occurrences in translation blocks of the two charts such that
+the labelled arcs on $S$ satisfying them are precisely the restrictions
+of~\eqref{eq:model}, up to projectivity over $K$. Again there are
+$d$ classes if $\F$ embeds in $K$, and none otherwise.
+\end{theorem}
+
+Two extensions are needed. First we extend the lifts additively in
+each chart. Then we have to show that they agree projectively even
+where we have no points to compare.
+
+\begin{lemma}\label{lem:dense}
+Let $0\in T\subseteq\F$, $|T|=M\ge7q/8$. A function $f$ from $T$
+to a binary vector space with $f(0)=0$ extends uniquely to an additive
+map on $\F$ if
+\begin{equation}\label{eq:triple}
+ f(x)+f(y)=f(x+y)\qquad(x,y,x+y\in T).
+\end{equation}
+\end{lemma}
+\begin{proof}
+At $z$ the value must be $f(x)+f(x+z)$ for any $x,x+z\in T$.
+Such a pair exists since $2M>q$. For two choices $x,y$, take
+$w,w+z,w+x,w+y$ all in $T$. At least $q-4(q-M)\ge q/2$
+choices of $w$ remain. Applying~\eqref{eq:triple} to
+$w+x=(w+z)+(x+z)$ gives
+$f(w)+f(w+z)=f(x)+f(x+z)$, and likewise for $y$.
+The definition agrees with $f$ on $T$ by taking $x=0$.
+For additivity at $z,z'$ choose $w,w+z,w+z+z'$ in $T$ by the
+same count and cancel the repeated middle value.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:erasures}]
+\emph{A local cube.}
+Partition $\F$ into cosets of a three-dimensional binary subspace.
+Some coset contains at least seven survivors. Choose seven and use
+the omitted corner as local origin. The nine basis edges and three
+diagonals of Section~\ref{sec:cube} force characteristic two.
+These are first-chart directions since translating preserves pairs.
+
+\emph{Choosing the other chords.}
+In each chart choose a surviving label as root and translate its
+coordinate to zero. Write $T$ for the translated set.
+Use the binary matrix of the nontrivial equations
+\eqref{eq:triple} on $M-1$ variables, one per nonzero element of $T$.
+By Lemma~\ref{lem:dense} its kernel consists of the restrictions of
+binary linear functionals on $\F$. Since $|T|>q/2$, the set $T$
+spans $\F$ over $\bin$, so restriction preserves dimension $d$.
+Choose a basis
+of $M-1-d$ rows. Retain every root pair $\{0,x\}$, $x\ne0$, and
+for each chosen triple $x,y,z=x+y$ retain
+\[
+ \{x,z\}\text{ in direction }y,\qquad
+ \{y,z\}\text{ in direction }x,\qquad
+ \{x,y\}\text{ in direction }z .
+\]
+Combine all pairs of each direction in the same chart into one block.
+Each variable occurs in some chosen row. Indeed $T\cap(T+x)$ has
+at least $2M-q>2$ elements, so some nontrivial triple contains $x$.
+Its column cannot vanish on a row basis. Every root pair thus has
+a disjoint partner. The total cost including the local cube is at most
+$12+2((M-1)+3(M-1-d))$.
+
+\emph{Why keep all three pairs?}
+As before, the root star gives unique lifts $R+D_x$ with $D_x$
+along the corresponding centre, and $D_0=0$. In a selected triple
+the first two pairs give $[R+D_x+D_y]$ at $z$ by the two-parent
+argument. The third fixes the scale. The chord from $x$ to $y$
+meets the root chord to $z$ at $[D_x+D_y]$ in characteristic two,
+since $R,D_x,D_y$ are independent. Hence $D_z=D_x+D_y$ by uniqueness
+of the normalized lift. Binary row operations give every triple
+equation, so Lemma~\ref{lem:dense} extends the differences additively.
+Undoing the translations gives lifts $U,V$ as in Section~\ref{sec:origins}.
+In either original chart there are surviving $x,y,x+y$ by the same
+intersection count. Thus both constants are nonzero.
+
+\emph{The missing equations.}
+Set $G(t)=U(t)\wedge V(t^{-1})$ on $\F^\times$.
+It vanishes on $S$, so it is supported at at most $q/8-1$ arguments.
+In its expansion in powers of $t$ the only possible exponents are
+zero and single cyclic runs of ones. In particular every coefficient
+at an integer $m$ with
+\[
+                    q/4<m<3q/8
+\]
+vanishes. The binary string starts with $010$ and contains another
+one farther right, necessarily in a separate run. For $q=16$ the
+gap consists of $0101$ alone. For $q=8$ there are no erasures.
+
+There are $q/8-1$ consecutive missing coefficients. If the support
+consists of $k>0$ points $t_1,\ldots,t_k$, take the first $k$ of
+these coefficients. For any coordinate of $G$, with values $g_i$ at
+$t_i$, they give
+\[
+ \sum_{i=1}^k (g_i t_i^{-q/4-1})(t_i^{-1})^j=0,
+ \qquad 0\le j<k .
+\]
+Indeed, summing against $t^{-m}$ over the group picks out the coefficient
+at $m$ times $q-1$, a unit. The Vandermonde matrix on the distinct
+$t_i^{-1}$ is invertible. All $g_i$ vanish, a contradiction.
+
+\emph{Descent.}
+Lemma~\ref{lem:reciprocal} now applies on the entire group since
+the survivors span the plane. The extensions are unique up to a
+common scale in each chart, so both poles are intrinsic. Two retained
+centres in each chart again give $N$. Normalize the frame using any
+$t_0\in S$ in place of $1$. This puts $\sigma(t/t_0)$ in $K$ for
+all $t\in S$. These ratios generate $\F$ since a proper subfield
+has at most $q/2$ elements. Thus they determine the embedding into $K$.
+Rescaling the last two coordinates by $\sigma(t_0)$ and $\sigma(t_0)^2$
+gives~\eqref{eq:model}. Conversely that model satisfies all the tests.
+\end{proof}
+
+\newpage
+\begin{proposition}\label{prop:cost}
+A choice of blocks forcing this classification over every field uses
+at least $M$ pair occurrences. A fixed choice on $\F^\times$ that
+must still work after any $e\le q/8-1$ erasures, dropping pairs
+incident with erased labels, needs at least $(q-1)(e+2)/2$ distinct pairs.
+\end{proposition}
+\begin{proof}
+Over $\overline{\mathbb F}_2$ start with the standard model.
+A point used at most once can move freely or along its one chord
+with the centres fixed. Avoiding the other points and the finitely
+many lines through two of them still leaves infinitely many choices.
+Four fixed labels form a frame, so the results are projectively
+inequivalent. Counting pair endpoints proves the first bound.
+For fixed tests, a label with at most $e+1$ distinct neighbours can
+be left with at most one neighbour by erasing $e$ labels.
+Even a repeated chord allows the same motion. Sum the resulting
+degree bound over all labels.
+\end{proof}
+
+At $e=q/8-1$ the fixed cost is therefore quadratic in $q$, whereas
+choosing the chords after erasure uses only linearly many pairs.
+How far can the surviving density be lowered while retaining linear
+cost? Even without erasures, can the two bases alone force characteristic
+two?
+
+\section*{AI assistance disclosure}
+This project was developed with extensive assistance from OpenAI Codex and
+Anthropic Claude. Under the author's direction, the systems assisted with
+proof exploration, literature research, exact computation, verification,
+and manuscript drafting and revision. The author checked the resulting
+arguments, computations, code, and cited sources, reviewed and edited all
+AI-assisted material, and assumes responsibility for all content.
+
+\begin{thebibliography}{9}
+\bibitem{BHP}
+J. Bamberg, T. Harris and T. Penttila,
+\href{https://doi.org/10.1515/jgth-2018-0028}{On abstract ovals with Pascalian secant lines},
+\emph{J. Group Theory} \textbf{21} (2018), 1051--1064.
+\bibitem{BDP}
+P. Biondi, N. Durante and T. Penttila,
+\href{https://doi.org/10.1007/s00022-024-00720-x}{Harmonic ovals},
+\emph{J. Geom.} \textbf{115} (2024), 22.
+\bibitem{GM}
+M. Giulietti and E. Montanucci,
+On hyperfocused arcs in $\PG(2,q)$,
+\href{https://arxiv.org/abs/math/0601488v1}{arXiv:math/0601488v1} (2006).
+\bibitem{KPS}
+G. Korchm\'aros, N. Pace and A. Sonnino,
+\href{https://doi.org/10.1016/j.jcta.2018.06.006}{One-factorisations of complete graphs arising from ovals in finite planes},
+\emph{J. Combin. Theory Ser. A} \textbf{160} (2018), 62--83.
+\bibitem{Nagy}
+G.~P. Nagy,
+\href{https://doi.org/10.1016/j.ffa.2021.101875}{Embeddings of Ree unitals in a projective plane over a field},
+\emph{Finite Fields Appl.} \textbf{74} (2021), 101875.
+\end{thebibliography}
+\end{document}

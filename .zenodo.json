@@ -1,0 +1,24 @@
+{
+  "title": "Reconstructing a Conic from Two Punctured Cubes",
+  "description": "We prove that 2d+1 prescribed concurrences of chords determine a labelled arc of q−1 points in the projective plane over any field K, where q = 2^d ≥ 8. Projective classes correspond to embeddings of the field of q elements into K. Comparing additive coordinates under inversion forces a conic. A linear number of chord tests chosen after erasure suffices whenever at least 7q/8 labels survive.",
+  "creators": [
+    {
+      "name": "Rudd, Tavis",
+      "orcid": "0009-0003-6405-3275",
+      "affiliation": "Independent researcher"
+    }
+  ],
+  "access_right": "open",
+  "license": "cc-by-4.0",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "keywords": [
+    "finite geometry",
+    "projective planes",
+    "arcs",
+    "conics",
+    "hyperovals",
+    "finite fields"
+  ],
+  "notes": "Correspondence: tavis@damnsimple.com"
+}
