@@ -1,5 +1,7 @@
 # Reconstructing a Conic from Two Punctured Cubes
 
+[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25141307-blue.svg)](https://doi.org/10.5281/zenodo.25141307) · First public deposit 2026-12-13 ([10.5281/zenodo.25141308](https://doi.org/10.5281/zenodo.25141308))
+
 Tavis Rudd · Working notes · December 2026
 
 [Read the paper (PDF)](main.pdf) · [Source](main.tex) · [Build](#build)
