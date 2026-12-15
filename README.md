@@ -4,7 +4,7 @@
 
 Tavis Rudd · Working notes · December 2026
 
-[Read the paper (PDF)](main.pdf) · [Source](main.tex) · [Build](#build)
+[Read the paper (PDF)](https://tavisrudd.github.io/punctured-conic-reconstruction/main.pdf) · [Source](main.tex) · [Build](#build)
 
 We prove that $2d+1$ prescribed concurrences of chords determine a labelled
 arc of $q-1$ points in the projective plane over any field $K$, where
