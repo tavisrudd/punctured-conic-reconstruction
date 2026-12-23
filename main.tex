@@ -18,6 +18,7 @@
 \newcommand{\F}{\mathbb F_q}
 \newcommand{\bin}{\mathbb F_2}
 \newcommand{\spp}[1]{\langle #1\rangle}
+\input{reader-annotations}
 \title{Reconstructing a Conic from Two Punctured Cubes}
 \author{Tavis Rudd}
 \date{December 2026}
@@ -35,13 +36,14 @@ After arbitrary erasures leaving at least $7q/8$ labels, a linear number
 of chord tests still suffices if chosen after the erasures.
 \end{abstract}
 
-\section{Seven points and a missing corner}
+\section{Seven points and a missing corner}\label{sec:intro}\ReaderCites{KPS,GM,BDP,BHP,Nagy}
 
 Label seven points, no three collinear, by the nonzero binary triples.
 Flipping the first bit pairs off six points. Ask that the three joining
 lines pass through a common point. Repeat for the other two bits.
 How much of the geometry can these three points of concurrence determine?
 
+\ReaderFigure{A three-dimensional binary cube missing the corner 000, with the three heavy edges 010--110, 001--101 and 011--111 mapped to three chords meeting at a centre C1, leaving 100 unpaired.}
 \begin{figure}[ht]
 \centering
 \begin{tikzpicture}[font=\small]
@@ -101,7 +103,7 @@ With labels fixed and no field automorphisms allowed in the equivalence,
 there are $d$ classes if $K$ contains a copy of $\F$, and none otherwise.
 The same conclusions hold using just $4q-5-2d$ pair occurrences
 selected as in Section~\ref{sec:cube}.
-\end{theorem}
+\end{theorem}\ReaderInteractive{cube}
 
 A pair used in two blocks counts twice. For $q=8$ the seven blocks
 use $21$ occurrences. In the resulting plane over $\F$ the arc lacks
@@ -142,7 +144,7 @@ projectivities. Its dual description uses the external points and
 external lines of the regular hyperoval. Our tests prescribe only
 chord concurrences and keep the labels fixed.
 
-\section{Lifting a punctured cube}\label{sec:cube}
+\section{Lifting a punctured cube}\label{sec:cube}\ReaderPartOf{thm:cubes}
 
 Identify a chart label $x$ with its support in the chosen basis.
 Root the cube at full support. Index a vertex by the set $S$ of bits
@@ -187,7 +189,7 @@ In direction $a+b$ use
  \{c,c+a+b\},\qquad \{c+a,c+b\},\qquad \{a,b\}.
 \]
 Their concurrence forces $\operatorname{char} K=2$.
-\end{lemma}
+\end{lemma}\uses{lem:lift}
 \begin{proof}
 Otherwise put $M=A+(J_1+J_2)/2$. The first two chords are the
 diagonals of a complete square. Their common midpoint vector is
@@ -204,7 +206,7 @@ additive map on $\F$. The constant cannot vanish, since then the
 representatives at $a,b,a+b$ in that chart would be dependent.
 Changing the root vector scales the whole construction by one scalar.
 
-\section{Comparing the two origins}\label{sec:origins}
+\section{Comparing the two origins}\label{sec:origins}\ReaderPartOf{thm:cubes}
 
 Work over an algebraic closure $k$ of $K$ and identify $\F$ with its
 copy there. Every additive map $\F\to k$ is a linear combination over
@@ -223,13 +225,13 @@ the points span the plane. Proportionality on common labels gives
 We isolate exactly what these equations imply. This will let us use
 them again without assuming that either lift is nonzero at an erased label.
 
-\begin{lemma}\label{lem:reciprocal}
+\begin{lemma}\label{lem:reciprocal}\uses{eq:wedge}
 Suppose $A,E\ne0$, both coefficient lists span $k^3$, and
 \eqref{eq:wedge} holds. Then $A,E$ are independent. For some $i$
 modulo $d$, the only nonzero nonconstant coefficients are
 $B_i,B_{i+1},F_i,F_{i+1}$. Moreover $A,B_i,B_{i+1}$ form a basis,
 and $F_i,F_{i+1},B_{i+1}$ lie respectively along $B_i,A,E$.
-\end{lemma}
+\end{lemma}\uses{eq:wedge}
 
 \begin{proof}
 \emph{Reading off the coefficients.}
@@ -294,7 +296,7 @@ would be outside $H$ and force nonzero successors along $E$ and $A$.
 But the next index is either another remaining index or $i-1$.
 \end{proof}
 
-\subsection*{Recovering a frame over the original field}
+\subsection*{Recovering a frame over the original field}\label{subsec:frame}\ReaderPartOf{thm:cubes}
 
 Use $A,B_i,B_{i+1}$ as a basis and put $\sigma(t)=t^{2^i}$.
 On $\F$ the next power is $\sigma(t)^2$ even when the index wraps.
@@ -317,7 +319,7 @@ from the labelled arc, independently of the root scales. Distinct
 embeddings therefore give distinct labelled classes. Conversely each
 embedding gives an arc by the Vandermonde determinant and realizes
 the blocks by the centre formulas. The $d$ Frobenius powers exhaust
-the embeddings when one exists. This proves Theorem~\ref{thm:cubes}.
+the embeddings when one exists. This proves Theorem~\ref{thm:cubes}.\proves{thm:cubes}\uses{lem:lift,lem:diagonal,lem:reciprocal}
 
 \paragraph{What one chart misses.}
 Over $\F$ choose $c\ne0,1$ of absolute trace zero, possible since
@@ -344,12 +346,12 @@ chords in one such list.
 A \emph{completion} adds the missing labelled points to form an arc
 realizing every original list by concurrent chords.
 
-\begin{corollary}\label{cor:complete}
+\begin{corollary}\label{cor:complete}\uses{thm:cubes}
 Every arc of Theorem~\ref{thm:cubes} has a unique such completion.
 With only $N$ deleted, $2d+1$ full blocks suffice for the same
 classification and completion. With only a conic point deleted,
 $2d+2$ suffice.
-\end{corollary}
+\end{corollary}\uses{thm:cubes}
 \begin{proof}
 Use the embedded reference coordinates, suppressing $\sigma$.
 They realize all the lists. In any completion the first centre
@@ -393,7 +395,7 @@ We can lose more points if we choose the chords after learning which
 labels survive. The two charts remain the same. We now allow more
 directions and count individual pairs.
 
-\begin{theorem}\label{thm:erasures}
+\begin{theorem}\label{thm:erasures}\uses{eq:model}
 Let $S\subseteq\F^\times$ have size $M\ge7q/8$. From $S$ alone one
 can select at most
 \[
@@ -403,7 +405,7 @@ pair occurrences in translation blocks of the two charts such that
 the labelled arcs on $S$ satisfying them are precisely the restrictions
 of~\eqref{eq:model}, up to projectivity over $K$. Again there are
 $d$ classes if $\F$ embeds in $K$, and none otherwise.
-\end{theorem}
+\end{theorem}\uses{lem:lift,lem:diagonal,lem:dense,lem:reciprocal,eq:model}\ReaderInteractive{runs}
 
 Two extensions are needed. First we extend the lifts additively in
 each chart. Then we have to show that they agree projectively even
@@ -416,7 +418,7 @@ map on $\F$ if
 \begin{equation}\label{eq:triple}
  f(x)+f(y)=f(x+y)\qquad(x,y,x+y\in T).
 \end{equation}
-\end{lemma}
+\end{lemma}\uses{eq:triple}
 \begin{proof}
 At $z$ the value must be $f(x)+f(x+z)$ for any $x,x+z\in T$.
 Such a pair exists since $2M>q$. For two choices $x,y$, take
@@ -511,12 +513,12 @@ gives~\eqref{eq:model}. Conversely that model satisfies all the tests.
 \end{proof}
 
 \newpage
-\begin{proposition}\label{prop:cost}
+\begin{proposition}\label{prop:cost}\uses{thm:erasures}
 A choice of blocks forcing this classification over every field uses
 at least $M$ pair occurrences. A fixed choice on $\F^\times$ that
 must still work after any $e\le q/8-1$ erasures, dropping pairs
 incident with erased labels, needs at least $(q-1)(e+2)/2$ distinct pairs.
-\end{proposition}
+\end{proposition}\uses{eq:model}
 \begin{proof}
 Over $\overline{\mathbb F}_2$ start with the standard model.
 A point used at most once can move freely or along its one chord

@@ -13,6 +13,8 @@ args = parser.parse_args()
 with tempfile.TemporaryDirectory() as directory:
     root = Path(directory)
     shutil.copy("main.tex", root)
+    if Path("reader-annotations.tex").exists():
+        shutil.copy("reader-annotations.tex", root)
     for _ in range(3):
         subprocess.run(["pdflatex", "-halt-on-error", "-interaction=nonstopmode",
                         "main.tex"], cwd=root, check=True)

@@ -1,0 +1,27 @@
+.pcr .cube-svg path,
+.pcr .cube-svg line { fill:none; stroke-linecap:round }
+.pcr .cube-svg .edge { stroke:var(--muted); stroke-width:1.2 }
+.pcr .cube-svg .edge-missing { stroke:var(--muted); stroke-width:1.1; stroke-dasharray:4 3; opacity:.65 }
+.pcr .cube-svg .edge-active { stroke:var(--rust); stroke-width:2.5 }
+.pcr .cube-svg .chord-ok { stroke:var(--blue); stroke-width:1.9 }
+.pcr .cube-svg .chord-fail { stroke:var(--rust); stroke-width:1.9 }
+.pcr .cube-svg .pt { fill:var(--ink) }
+.pcr .cube-svg .pt-unpaired { fill:var(--blue); stroke:var(--blue); stroke-width:1.5 }
+.pcr .cube-svg .pt-missing { fill:var(--paper); stroke:var(--muted); stroke-width:1.5 }
+.pcr .cube-svg .pt-centre { fill:var(--blue) }
+.pcr .cube-svg .pt-miss { fill:var(--rust) }
+.pcr .cube-svg text { fill:var(--ink) }
+.pcr .cube-svg .lbl-muted { fill:var(--muted) }
+.pcr .cube-svg .lbl-cool { fill:var(--blue) }
+.pcr .cube-svg .lbl-warm { fill:var(--rust) }
+.pcr .spectrum-svg rect { stroke:var(--rule); stroke-width:.8 }
+.pcr .spectrum-svg .cell-run { fill:color-mix(in srgb,var(--blue) 28%,transparent) }
+.pcr .spectrum-svg .cell-gap { fill:color-mix(in srgb,var(--rust) 32%,transparent) }
+.pcr .spectrum-svg .cell-zero { fill:transparent }
+.pcr .spectrum-svg .cell-sel { stroke:var(--ink); stroke-width:2 }
+.pcr .spectrum-svg text { fill:var(--ink); text-anchor:middle }
+.pcr .pcr-row { display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:.2em .65em; margin:.35em 0 }
+.pcr .pcr-row button { padding:.35em .45em }
+.pcr .pcr-bits { text-align:center; margin:.4em 0 }
+.pcr .pcr-bits .bit-one { color:var(--blue) }
+.pcr .pcr-bits .bit-gap { color:var(--rust) }

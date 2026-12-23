@@ -1,0 +1,498 @@
+% Scoped symbol definitions for "Reconstructing a Conic from Two Punctured Cubes".
+
+% --- Opening / abstract ---
+\ReaderSymbol{paper-start}{q}
+  {Field order}{Power of two}
+  {The size $q=2^d\ge8$ of the finite field $\F$ whose nonzero elements label the arc.}
+  {}
+  {thm:cubes}
+\ReaderSymbol{paper-start}{d}
+  {Binary dimension}{Integer $\ge3$}
+  {The degree $[\F:\bin]$, so $q=2^d$. Each punctured cube has $d$ basis directions.}
+  {}
+  {thm:cubes}
+\ReaderSymbol{paper-start}{K}
+  {Ambient field}{Field}
+  {The arbitrary base field of the projective plane $\PG(2,K)$ containing the arc.}
+  {}
+  {thm:cubes}
+\ReaderSymbol{paper-start}{\F}
+  {Finite field of order q}{Field}
+  {The field with $q=2^d$ elements whose nonzero elements index the points of the arc.}
+  {}
+  {thm:cubes}
+
+% --- Section 1: Seven points and a missing corner ---
+\ReaderUse{sec:intro}{paper-start}{q}
+\ReaderUse{sec:intro}{paper-start}{d}
+\ReaderUse{sec:intro}{paper-start}{K}
+\ReaderUse{sec:intro}{paper-start}{\F}
+\ReaderSymbol{sec:intro}{\F^\times}
+  {Nonzero field elements}{Multiplicative group}
+  {The $q-1$ nonzero elements of $\F$, serving as the labels of the arc.}
+  {}
+  {sec:intro}
+\ReaderSymbol{sec:intro}{\PG}
+  {Projective plane}{Projective geometry}
+  {The projective plane $\PG(2,K)$ over the ambient field $K$.}
+  {}
+  {sec:intro}
+\ReaderSymbol{sec:intro}{t}
+  {Arc label}{Element of $\F^\times$}
+  {A nonzero element of $\F$ indexing a point $P_t$ of the labelled arc.}
+  {}
+  {sec:intro}
+\ReaderAlias{sec:intro}{t}{t^{-1}}
+\ReaderSymbol{sec:intro}{P_t}
+  {Arc point}{Point in $\PG(2,K)$}
+  {The point of the labelled arc indexed by $t\in\F^\times$.}
+  {}
+  {sec:intro}
+\ReaderSymbol{sec:intro}{x}
+  {Chart coordinate}{Element of $\F^\times$}
+  {The label in the active chart, either $x=t$ (first chart) or $x=t^{-1}$ (reciprocal chart).}
+  {}
+  {sec:intro}
+\ReaderSymbol{sec:intro}{a}
+  {Block direction}{Element of $\F^\times$}
+  {A nonzero translation vector in a chart pairing $x$ with $x+a$ whenever both labels occur.}
+  {}
+  {sec:intro}
+\ReaderSymbol{sec:intro}{C_1}
+  {Block centre}{Point in $\PG(2,K)$}
+  {The common point of concurrence of the three chords in the first-bit block of Figure~\ref{fig:block}.}
+  {}
+  {fig:block}
+\ReaderSymbol{sec:intro}{\sigma}
+  {Field embedding}{Homomorphism $\F\hookrightarrow K$}
+  {An embedding of $\F$ into the ambient field $K$, giving the Frobenius conic model $[1:\sigma(t):\sigma(t)^2]$.}
+  {}
+  {thm:cubes}
+
+% --- Section 2: Lifting a punctured cube ---
+\ReaderUse{sec:cube}{paper-start}{q}
+\ReaderUse{sec:cube}{paper-start}{d}
+\ReaderUse{sec:cube}{paper-start}{K}
+\ReaderUse{sec:cube}{paper-start}{\F}
+\ReaderUse{sec:cube}{sec:intro}{x}
+\ReaderUse{sec:cube}{sec:intro}{P_t}
+\ReaderAlias{sec:cube}{P_t}{P_a}
+\ReaderAlias{sec:cube}{P_t}{P_b}
+\ReaderAlias{sec:cube}{P_t}{P_{a+c}}
+\ReaderSymbol{sec:cube}{i}
+  {Basis index}{Integer $1\le i\le d$}
+  {Indexes a basis direction of the punctured cube and its corresponding centre $C_i$ and step vector $D_i$.}
+  {}
+  {sec:cube}
+\ReaderAlias{sec:cube}{i}{j}
+\ReaderAlias{sec:cube}{i}{k}
+\ReaderSymbol{sec:cube}{S}
+  {Removed-bit set}{Proper subset of $\{1,\ldots,d\}$}
+  {The set of basis indices removed from the full-support root to reach a vertex of the punctured cube.}
+  {}
+  {sec:cube}
+\ReaderSymbol{sec:cube}{T}
+  {Common ancestor set}{Subset of $S$}
+  {The set $S\setminus\{i,j\}$ obtained by undoing the two extreme removals $i,j$ of $S$.}
+  {}
+  {lem:lift}
+\ReaderSymbol{sec:cube}{C_i}
+  {Direction centre}{Point in $\PG(2,K)$}
+  {The centre of concurrence of the chords in basis direction $i$; it lies off the arc.}
+  {}
+  {sec:cube}
+\ReaderSymbol{sec:cube}{R}
+  {Root representative}{Nonzero vector in $K^3$}
+  {A chosen vector representative of the full-support root vertex of the punctured cube.}
+  {}
+  {lem:lift}
+\ReaderSymbol{sec:cube}{D_i}
+  {Step vector}{Vector along $C_i$}
+  {The unique vector representing $C_i$ such that every vertex $S$ is lifted by $R+\sum_{i\in S}D_i$.}
+  {}
+  {lem:lift}
+\ReaderAlias{sec:cube}{D_i}{D_j}
+\ReaderAlias{sec:cube}{D_i}{D_k}
+\ReaderSymbol{sec:cube}{H}
+  {Ancestor lift}{Vector in $K^3$}
+  {The vector representative $R+\sum_{k\in T}D_k$ of the common ancestor vertex $T$.}
+  {}
+  {lem:lift}
+\ReaderSymbol{sec:cube}{\epsilon_i}
+  {Bit coordinate}{Element of $\{0,1\}$}
+  {The $i$-th coordinate of a chart label $x$ in the chosen binary basis.}
+  {}
+  {sec:cube}
+\ReaderSymbol{sec:cube}{J_i}
+  {Basis lift vector}{Vector $-D_i$}
+  {The negated step vector $J_i=-D_i$ used to write lifts directly in the original bits $\epsilon_i$.}
+  {}
+  {sec:cube}
+\ReaderAlias{sec:cube}{J_i}{J_1}
+\ReaderAlias{sec:cube}{J_i}{J_2}
+\ReaderAlias{sec:cube}{J_i}{J_3}
+\ReaderSymbol{sec:cube}{A}
+  {Origin lift vector}{Vector in $K^3$}
+  {The constant term $R+\sum_i D_i$ of the affine lift, representing the missing origin $0$.}
+  {}
+  {sec:cube}
+\ReaderSymbol{sec:cube}{a}
+  {First basis element}{Element of $\F^\times$}
+  {The first element of the ordered binary basis in the first chart.}
+  {}
+  {lem:diagonal}
+\ReaderSymbol{sec:cube}{b}
+  {Second basis element}{Element of $\F^\times$}
+  {The second element of the ordered binary basis in the first chart.}
+  {}
+  {lem:diagonal}
+\ReaderSymbol{sec:cube}{c}
+  {Third basis element}{Element of $\F^\times$}
+  {The third element of the ordered binary basis in the first chart.}
+  {}
+  {lem:diagonal}
+\ReaderSymbol{sec:cube}{M}
+  {Diagonal midpoint vector}{Vector in $K^3$}
+  {The midpoint vector $A+(J_1+J_2)/2$ of the diagonal $\{a,b\}$ when $\operatorname{char}K\ne2$.}
+  {}
+  {lem:diagonal}
+
+% --- Section 3: Comparing the two origins ---
+\ReaderUse{sec:origins}{paper-start}{q}
+\ReaderUse{sec:origins}{paper-start}{d}
+\ReaderUse{sec:origins}{paper-start}{K}
+\ReaderUse{sec:origins}{paper-start}{\F}
+\ReaderUse{sec:origins}{sec:intro}{\F^\times}
+\ReaderUse{sec:origins}{sec:intro}{t}
+\ReaderUse{sec:origins}{sec:intro}{a}
+\ReaderUse{sec:origins}{sec:intro}{\sigma}
+\ReaderUse{sec:origins}{sec:cube}{A}
+\ReaderSymbol{sec:origins}{k}
+  {Algebraic closure}{Field}
+  {An algebraic closure of $K$, containing a copy of $\F$.}
+  {}
+  {sec:origins}
+\ReaderSymbol{sec:origins}{k^3}
+  {Ambient vector space}{3-dimensional $k$-space}
+  {The vector space over the algebraic closure $k$ containing the lifted representatives.}
+  {}
+  {sec:origins}
+\ReaderSymbol{sec:origins}{i}
+  {Frobenius index}{Integer modulo $d$}
+  {Exponent index $0\le i<d$ for the additive powers $t^{2^i}$ and their vector coefficients.}
+  {}
+  {sec:origins}
+\ReaderAlias{sec:origins}{i}{j}
+\ReaderAlias{sec:origins}{i}{h}
+\ReaderSymbol{sec:origins}{t^{2^i}}
+  {Frobenius power}{Additive monomial}
+  {The $i$-th Frobenius power on $\F$; these $d$ powers form a basis of additive maps $\F\to k$.}
+  {}
+  {sec:origins}
+\ReaderSymbol{sec:origins}{w}
+  {Reciprocal chart variable}{Element of $\F^\times$}
+  {The argument $w=t^{-1}$ of the second-chart lift $V(w)$.}
+  {}
+  {sec:origins}
+\ReaderAlias{sec:origins}{w}{w^{2^i}}
+\ReaderSymbol{sec:origins}{U}
+  {First-chart lift}{Map $\F\to k^3$}
+  {The additive-plus-constant lift $U(t)=A+\sum_i B_i t^{2^i}$ of the first punctured cube.}
+  {}
+  {sec:origins}
+\ReaderSymbol{sec:origins}{V}
+  {Reciprocal-chart lift}{Map $\F\to k^3$}
+  {The additive-plus-constant lift $V(w)=E+\sum_i F_i w^{2^i}$ of the reciprocal punctured cube.}
+  {}
+  {sec:origins}
+\ReaderSymbol{sec:origins}{E}
+  {Reciprocal origin vector}{Vector in $k^3$}
+  {The constant term of the reciprocal-chart lift $V(w)$, representing the missing pole $P_\infty$.}
+  {}
+  {sec:origins}
+\ReaderSymbol{sec:origins}{B_i}
+  {First-chart coefficient}{Vector in $k^3$}
+  {The vector coefficient of $t^{2^i}$ in the Frobenius expansion of $U(t)$.}
+  {}
+  {sec:origins}
+\ReaderAlias{sec:origins}{B_i}{B_{i+1}}
+\ReaderAlias{sec:origins}{B_i}{B_{i-1}}
+\ReaderAlias{sec:origins}{B_i}{B_j}
+\ReaderSymbol{sec:origins}{F_i}
+  {Reciprocal-chart coefficient}{Vector in $k^3$}
+  {The vector coefficient of $w^{2^i}$ in the Frobenius expansion of $V(w)$.}
+  {}
+  {sec:origins}
+\ReaderAlias{sec:origins}{F_i}{F_{i+1}}
+\ReaderAlias{sec:origins}{F_i}{F_{i-1}}
+\ReaderAlias{sec:origins}{F_i}{F_j}
+\ReaderSymbol{sec:origins}{r}
+  {Cyclic run length}{Integer $1\le r\le d-1$}
+  {The representative of $j-i$ modulo $d$, giving the length of the cyclic run of ones in $2^j-2^i$.}
+  {}
+  {lem:reciprocal}
+\ReaderSymbol{sec:origins}{X}
+  {Vector in bivector}{Vector in $k^3$}
+  {First factor of a generic nonzero bivector $X\wedge Y$ determining the plane $\spp{X,Y}$.}
+  {}
+  {lem:reciprocal}
+\ReaderSymbol{sec:origins}{Y}
+  {Vector in bivector}{Vector in $k^3$}
+  {Second factor of a generic nonzero bivector $X\wedge Y$ determining the plane $\spp{X,Y}$.}
+  {}
+  {lem:reciprocal}
+\ReaderSymbol{sec:origins}{H}
+  {Pole plane}{2-dimensional subspace}
+  {The plane $\spp{A,E}$ spanned by the two chart origin vectors.}
+  {}
+  {lem:reciprocal}
+\ReaderSymbol{sec:origins}{P_0}
+  {Zero pole}{Point $[1:0:0]$}
+  {The recovered missing origin $[A]$ of the first chart, corresponding to $t=0$ on the conic.}
+  {}
+  {subsec:frame}
+\ReaderSymbol{sec:origins}{P_\infty}
+  {Infinity pole}{Point $[0:0:1]$}
+  {The recovered missing origin $[E]$ of the reciprocal chart, corresponding to $t=\infty$ on the conic.}
+  {}
+  {subsec:frame}
+\ReaderSymbol{sec:origins}{N}
+  {Nucleus}{Point $[0:1:0]$}
+  {The nucleus of the conic, recovered as the intersection of the two lines of block centres.}
+  {}
+  {subsec:frame}
+\ReaderSymbol{sec:origins}{P_1}
+  {Unit arc point}{Point $[1:1:1]$}
+  {The arc point at label $t=1$, completing the projective frame $(P_0,N,P_\infty,P_1)$.}
+  {}
+  {subsec:frame}
+\ReaderSymbol{sec:origins}{\Tr_{\F/\bin}}
+  {Absolute trace}{Map $\F\to\bin$}
+  {The field trace $\sum_{i=0}^{d-1}t^{2^i}$ from $\F$ to $\bin$.}
+  {}
+  {subsec:frame}
+\ReaderSymbol{sec:origins}{c}
+  {Trace distortion scalar}{Element of $\F\setminus\{0,1\}$}
+  {A chosen element of absolute trace zero used to build the one-chart involution $L(t)=t+c\Tr_{\F/\bin}(t)$.}
+  {}
+  {subsec:frame}
+\ReaderSymbol{sec:origins}{L}
+  {One-chart distortion}{Additive involution on $\F$}
+  {The binary linear bijection $L(t)=t+c\Tr_{\F/\bin}(t)$ whose conic image passes every first-chart test.}
+  {}
+  {subsec:frame}
+\ReaderSymbol{sec:origins}{\alpha}
+  {Linear coefficient}{Scalar in $\F$}
+  {Coefficient of $\sigma(t)$ in a hypothetical affine projectivity $L(t)=\alpha\sigma(t)+\beta\sigma(t)^2$.}
+  {}
+  {subsec:frame}
+\ReaderSymbol{sec:origins}{\beta}
+  {Quadratic coefficient}{Scalar in $\F$}
+  {Coefficient of $\sigma(t)^2$ in a hypothetical affine projectivity $L(t)=\alpha\sigma(t)+\beta\sigma(t)^2$.}
+  {}
+  {subsec:frame}
+
+% --- Section 4: Completion and one deletion ---
+\ReaderUse{sec:completion}{paper-start}{q}
+\ReaderUse{sec:completion}{paper-start}{d}
+\ReaderUse{sec:completion}{paper-start}{\F}
+\ReaderUse{sec:completion}{sec:intro}{\PG}
+\ReaderSymbol{sec:completion}{t}
+  {Conic parameter}{Element of $\F$}
+  {A finite field element indexing the reference conic points $[1:t:t^2]$, including $t=0$ for $P_0$.}
+  {}
+  {sec:completion}
+\ReaderAlias{sec:completion}{t}{t^2}
+\ReaderUse{sec:completion}{sec:intro}{a}
+\ReaderUse{sec:completion}{sec:intro}{\sigma}
+\ReaderUse{sec:completion}{sec:intro}{P_t}
+\ReaderAlias{sec:completion}{P_t}{P_a}
+\ReaderAlias{sec:completion}{P_t}{P_s}
+\ReaderAlias{sec:completion}{P_t}{P_{s+u}}
+\ReaderAlias{sec:completion}{P_t}{P_{s+v}}
+\ReaderUse{sec:completion}{sec:origins}{P_0}
+\ReaderUse{sec:completion}{sec:origins}{P_\infty}
+\ReaderUse{sec:completion}{sec:origins}{N}
+\ReaderSymbol{sec:completion}{X}
+  {First projective coordinate}{Homogeneous coordinate}
+  {First entry of the homogeneous coordinate triple $[X:Y:Z]$ in $\PG(2,\F)$.}
+  {}
+  {cor:complete}
+\ReaderSymbol{sec:completion}{Y}
+  {Second projective coordinate}{Homogeneous coordinate}
+  {Second entry of the homogeneous coordinate triple $[X:Y:Z]$ in $\PG(2,\F)$.}
+  {}
+  {cor:complete}
+\ReaderSymbol{sec:completion}{Z}
+  {Third projective coordinate}{Homogeneous coordinate}
+  {Third entry of the homogeneous coordinate triple $[X:Y:Z]$ in $\PG(2,\F)$.}
+  {}
+  {cor:complete}
+\ReaderSymbol{sec:completion}{s}
+  {Shifted origin}{Element of $\F^\times$}
+  {A nonzero shift of the reciprocal origin used to locate $N$ when $P_\infty$ is deleted.}
+  {}
+  {cor:complete}
+\ReaderAlias{sec:completion}{s}{s^2}
+\ReaderSymbol{sec:completion}{r}
+  {Harmonic parameter}{Element of $\F^\times$}
+  {Fixes the centre $[1:s+r:s^2]$ of the shifted reciprocal block via $1/u+1/v=1/r$.}
+  {}
+  {cor:complete}
+\ReaderSymbol{sec:completion}{u}
+  {Pair offset / homogeneous coordinate}{Element of $\F$}
+  {First offset in $1/u+1/v=1/r$, and first homogeneous parameter in the conic substitution $(u,v)$.}
+  {}
+  {cor:complete}
+\ReaderAlias{sec:completion}{u}{u^2}
+\ReaderSymbol{sec:completion}{v}
+  {Pair offset / homogeneous coordinate}{Element of $\F$}
+  {Second offset in $1/u+1/v=1/r$, and second homogeneous parameter in the conic substitution $(u,v)$.}
+  {}
+  {cor:complete}
+\ReaderAlias{sec:completion}{v}{v^2}
+\ReaderSymbol{sec:completion}{\alpha}
+  {First substitution entry}{Scalar in $\F$}
+  {Top-left entry of the invertible $2\times2$ substitution on $(u,v)$.}
+  {}
+  {cor:complete}
+\ReaderAlias{sec:completion}{\alpha}{\alpha^2}
+\ReaderSymbol{sec:completion}{\beta}
+  {Second substitution entry}{Scalar in $\F$}
+  {Top-right entry of the invertible $2\times2$ substitution on $(u,v)$.}
+  {}
+  {cor:complete}
+\ReaderAlias{sec:completion}{\beta}{\beta^2}
+\ReaderSymbol{sec:completion}{\gamma}
+  {Third substitution entry}{Scalar in $\F$}
+  {Bottom-left entry of the invertible $2\times2$ substitution on $(u,v)$.}
+  {}
+  {cor:complete}
+\ReaderAlias{sec:completion}{\gamma}{\gamma^2}
+\ReaderSymbol{sec:completion}{\delta}
+  {Fourth substitution entry}{Scalar in $\F$}
+  {Bottom-right entry of the invertible $2\times2$ substitution on $(u,v)$.}
+  {}
+  {cor:complete}
+\ReaderAlias{sec:completion}{\delta}{\delta^2}
+
+% --- Section 5: Tests chosen after erasure ---
+\ReaderUse{sec:erase}{paper-start}{q}
+\ReaderUse{sec:erase}{paper-start}{d}
+\ReaderUse{sec:erase}{paper-start}{K}
+\ReaderUse{sec:erase}{paper-start}{\F}
+\ReaderUse{sec:erase}{sec:intro}{\F^\times}
+\ReaderUse{sec:erase}{sec:intro}{t}
+\ReaderUse{sec:erase}{sec:intro}{\sigma}
+\ReaderSymbol{sec:erase}{R}
+  {Root representative}{Nonzero vector in $K^3$}
+  {A chosen vector representative of the surviving label selected as root (translated to $0\in T$) in each chart.}
+  {}
+  {thm:erasures}
+\ReaderUse{sec:erase}{sec:origins}{U}
+\ReaderUse{sec:erase}{sec:origins}{V}
+\ReaderUse{sec:erase}{sec:origins}{N}
+\ReaderSymbol{sec:erase}{\bin}
+  {Binary field}{Field of two elements}
+  {The prime field $\mathbb F_2$ of characteristic two.}
+  {}
+  {thm:erasures}
+\ReaderSymbol{sec:erase}{S}
+  {Surviving labels}{Subset of $\F^\times$}
+  {The set of surviving arc labels after erasure, with $|S|=M\ge7q/8$.}
+  {}
+  {thm:erasures}
+\ReaderSymbol{sec:erase}{M}
+  {Survivor count}{Integer $\ge7q/8$}
+  {The number of surviving labels $|S|=|T|$.}
+  {}
+  {thm:erasures}
+\ReaderSymbol{sec:erase}{T}
+  {Translated survivor set}{Subset of $\F$}
+  {The surviving label set translated in a chart so that a chosen root lies at $0\in T$.}
+  {}
+  {lem:dense}
+\ReaderSymbol{sec:erase}{f}
+  {Partial additive map}{Function on $T$}
+  {A function from $T$ to a binary vector space with $f(0)=0$ satisfying the triple equations on $T$.}
+  {}
+  {lem:dense}
+\ReaderSymbol{sec:erase}{x}
+  {Translated label}{Element of $T$}
+  {First element of a surviving triple $(x,y,x+y)$ in $T$.}
+  {}
+  {lem:dense}
+\ReaderSymbol{sec:erase}{y}
+  {Translated label}{Element of $T$}
+  {Second element of a surviving triple $(x,y,x+y)$ in $T$.}
+  {}
+  {lem:dense}
+\ReaderSymbol{sec:erase}{z}
+  {Target or sum element}{Element of $\F$}
+  {The sum $x+y$ in a triple, or an arbitrary element of $\F$ at which $f$ is extended.}
+  {}
+  {lem:dense}
+\ReaderAlias{sec:erase}{z}{z'}
+\ReaderSymbol{sec:erase}{w}
+  {Witness shift}{Element of $T$}
+  {A surviving shift in $T$ witnessing that the additive extension of $f$ is well-defined.}
+  {}
+  {lem:dense}
+\ReaderSymbol{sec:erase}{D_x}
+  {Normalized step vector}{Vector in $K^3$}
+  {The unique lift vector along the centre of $\{0,x\}$ so that vertex $x$ is lifted by $R+D_x$, with $D_0=0$.}
+  {}
+  {thm:erasures}
+\ReaderAlias{sec:erase}{D_x}{D_y}
+\ReaderAlias{sec:erase}{D_x}{D_z}
+\ReaderAlias{sec:erase}{D_x}{D_0}
+\ReaderSymbol{sec:erase}{G}
+  {Wedge discrepancy}{Bivector map on $\F^\times$}
+  {The product $G(t)=U(t)\wedge V(t^{-1})$, which vanishes on $S$ and has at most $q/8-1$ support points.}
+  {}
+  {thm:erasures}
+\ReaderSymbol{sec:erase}{m}
+  {Gap exponent}{Integer $q/4<m<3q/8$}
+  {An exponent in the Vandermonde zero-gap whose binary expansion has at least two separate runs of ones.}
+  {}
+  {thm:erasures}
+\ReaderAlias{sec:erase}{m}{t^{-m}}
+\ReaderSymbol{sec:erase}{k}
+  {Support size}{Integer $0<k<q/8$}
+  {The number of nonzero arguments $t_1,\ldots,t_k$ in the putative support of $G$.}
+  {}
+  {thm:erasures}
+\ReaderSymbol{sec:erase}{i}
+  {Support index}{Integer $1\le i\le k$}
+  {Indexes the support points $t_i$ and coordinate values $g_i$ of $G$.}
+  {}
+  {thm:erasures}
+\ReaderSymbol{sec:erase}{j}
+  {Vandermonde row index}{Integer $0\le j<k$}
+  {Exponent offset indexing the $k$ consecutive missing coefficients of $G$.}
+  {}
+  {thm:erasures}
+\ReaderSymbol{sec:erase}{t_i}
+  {Support point of the discrepancy}{Element of $\F^\times\setminus S$}
+  {One of the $k$ erased labels where $G$ is assumed nonzero.}
+  {}
+  {thm:erasures}
+\ReaderAlias{sec:erase}{t_i}{t_1}
+\ReaderAlias{sec:erase}{t_i}{t_k}
+\ReaderAlias{sec:erase}{t_i}{t_i^{-1}}
+\ReaderAlias{sec:erase}{t_i}{t_i^{-q/4-1}}
+\ReaderSymbol{sec:erase}{g_i}
+  {Coordinate value of the discrepancy}{Scalar in $K$}
+  {The value of a fixed coordinate of $G$ at the support point $t_i$.}
+  {}
+  {thm:erasures}
+\ReaderSymbol{sec:erase}{t_0}
+  {Reference survivor}{Element of $S$}
+  {A surviving label replacing $1$ to normalize the recovered projective frame over $K$.}
+  {}
+  {thm:erasures}
+\ReaderSymbol{sec:erase}{e}
+  {Erasure count}{Integer $\le q/8-1$}
+  {The number of erased labels in the non-adaptive lower bound of Proposition~\ref{prop:cost}.}
+  {}
+  {prop:cost}

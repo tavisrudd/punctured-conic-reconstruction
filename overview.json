@@ -1,0 +1,61 @@
+{
+  "context": "Label \\(q-1\\) points in a projective plane over an arbitrary field \\(K\\) by the nonzero elements of \\(\\mathbb{F}_q\\) (\\(q=2^d\\ge 8\\)), and ask that chords joining points differing by a basis vector concur. In one binary chart, distorted [arcs](term:arc) pass every concurrence test. Pairing two punctured cubes—one in \\(x=t\\) and one in \\(x=t^{-1}\\)—with one diagonal [block](term:block) forces characteristic two, embeds \\(\\mathbb{F}_q\\) into \\(K\\), and locks the arc onto a conic.",
+  "results": [
+    [
+      "thm:cubes",
+      "2d + 1 full blocks (or 4q − 5 − 2d pairs) classify the labelled arcs over any field K."
+    ],
+    [
+      "thm:erasures",
+      "When at least 7q/8 labels survive arbitrary erasures, linearly many adaptive pairs still suffice."
+    ]
+  ],
+  "matters": [
+    "No ambient oval or group action is assumed: \\(2d+1\\) chord-concurrence [blocks](term:block) recover both missing conic poles, the [nucleus](term:nucleus), and the field embedding \\(\\sigma\\colon\\mathbb{F}_q\\hookrightarrow K\\).",
+    "Compare the [adaptive erasure bound](result:thm:erasures) with [fixed tests](result:prop:cost): after \\(e=q/8-1\\) erasures, fixed blocks require quadratically many pairs, whereas choosing chords after seeing the survivors stays linear in \\(q\\).",
+    "At \\(q=8\\), switch from the conic model to the trace distortion \\(L(t)=t+c\\operatorname{Tr}(t)\\): all first-chart blocks still concur, while the reciprocal chart breaks concurrence immediately."
+  ],
+  "figure": {
+    "title": "Two punctured cubes at q = 8",
+    "text": "Switch between chart 1 (\\(x=t\\)) and chart 2 (\\(x=t^{-1}\\)) on the [arc](term:arc) of seven points, and select any of the seven [blocks](term:block). Toggle from the Frobenius conic model to the one-chart trace counterexample: every first-chart block still concurs at a single centre, but the reciprocal chart fails to concur."
+  },
+  "terms": {
+    "arc": {
+      "title": "Labelled arc",
+      "text": "A set of \\(q-1\\) distinct points \\(P_t\\) in \\(\\operatorname{PG}(2,K)\\), indexed by \\(t\\in\\mathbb{F}_q^\\times\\), with no three collinear. In the Frobenius model \\([1:\\sigma(t):\\sigma(t)^2]\\), the points lie on a conic missing the poles \\(P_0\\) and \\(P_\\infty\\).",
+      "pictures": [],
+      "more": {
+        "text": "Arcs and ovals in projective planes",
+        "url": "https://en.wikipedia.org/wiki/Oval_(projective_plane)"
+      }
+    },
+    "block": {
+      "title": "Translation block",
+      "text": "In chart \\(x=t\\) or \\(x=t^{-1}\\), a direction \\(a\\in\\mathbb{F}_q^\\times\\) pairs \\(x\\) with \\(x+a\\) whenever both labels occur. A block asks that the chords of a specified subset of these pairs pass through a common unspecified centre; a full block uses every available pair.",
+      "pictures": [],
+      "more": {
+        "text": "Concurrent lines in projective geometry",
+        "url": "https://en.wikipedia.org/wiki/Concurrent_lines"
+      }
+    },
+    "nucleus": {
+      "title": "Nucleus of a conic",
+      "text": "In characteristic two, all \\(q+1\\) tangent lines to a nonsingular conic in \\(\\operatorname{PG}(2,\\mathbb{F}_q)\\) meet at one point, the nucleus \\(N=[0:1:0]\\). Adjoining \\(N\\) to the conic yields the regular hyperoval; here \\(N\\) is recovered as the intersection of the two lines of block centres.",
+      "pictures": [],
+      "more": {
+        "text": "Hyperovals and nuclei in even order",
+        "url": "https://en.wikipedia.org/wiki/Oval_(projective_plane)#Even_q"
+      }
+    }
+  },
+  "related": [
+    {
+      "paper": "continuation-graph-rigidity",
+      "relation": "Recovers a projective frame and its base field from an uncoloured continuation graph via compatibility of addition and multiplication, the same algebraic-rigidity mechanism that here forces a conic from two additive charts."
+    },
+    {
+      "paper": "arcs-complete-outside-conic",
+      "relation": "Studies arcs in finite projective planes whose secants form concurrent chord matchings and determines when zero secant defect forces an oval or hyperoval in characteristic two."
+    }
+  ]
+}
