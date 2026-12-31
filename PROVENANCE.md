@@ -1,7 +1,6 @@
 # Export provenance
 
 - Public repository: `https://github.com/tavisrudd/punctured-conic-reconstruction`
-- Exported-content SHA-256: `dc7a20517e2119016ba22d108232cff71bd17d1c4b84af8c63477199d560aa18`
+- Exported-content SHA-256: `527decc7a902907725ecfecf6e949e593041e53c659e63280d15d2d5eabdc547`
 - Export method: deterministic, content-addressed source materialization.
 - File hashes are recorded in `export-manifest.json`; the public Git commit is the repository's own `git rev-parse HEAD`.
-not part of this public provenance record.
